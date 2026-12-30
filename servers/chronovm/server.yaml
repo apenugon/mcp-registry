@@ -1,0 +1,27 @@
+name: chronovm
+type: remote
+dynamic:
+  tools: true
+meta:
+  category: devops
+  tags:
+    - devops
+    - sandbox
+    - microvm
+    - ai
+    - remote
+about:
+  title: ChronoVM
+  description: Bare-metal Linux 6.12 KVM microVM sandboxes for AI coding agents and parallel agent swarms — ~2 ms Merkle RAM+disk forks, 3-way swarm merge, Tier 0 ChronoWasm isolates, and $0/hr HITL approval freeze.
+  icon: https://www.google.com/s2/favicons?domain=chronovm.com&sz=64
+remote:
+  transport_type: streamable-http
+  url: https://chronovm.com/mcp
+  headers:
+    Authorization: "Bearer ${CHRONOVM_API_KEY}"
+config:
+  description: Optional ChronoVM API key for authenticated Linux 6.12 KVM microVM sandboxes (get a free $5 starter key via GitHub OAuth at https://chronovm.com/edge/auth/github/start). Four read-only playground tools work without authentication.
+  secrets:
+    - name: chronovm.api_key
+      env: CHRONOVM_API_KEY
+      example: <YOUR_CHRONOVM_API_KEY>
